@@ -1,0 +1,12 @@
+@startuml
+object "<u>:Bibliotecario</u>" as B
+object "<u>:BibliotecaService</u>" as S
+object "<u>:Emprestimo</u>" as E
+object "<u>:Exemplar</u>" as EX
+object "<u>:Membro</u>" as M
+
+B - S : 1: registrarDevolucao() >
+S - E : 2: registrarDevolucao() >
+S - EX : 3: marcarComoDisponivel() >
+S - M : 4: calcularValorDiarioMulta() >
+@enduml

@@ -1,0 +1,116 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Usuario {
+  - id: String
+  - nome: String
+  + {abstract} getPerfilAcesso(): String
+}
+
+class Bibliotecario {
+  - registroFuncional: String
+  + getPerfilAcesso(): String
+}
+
+abstract class Membro {
+  - matricula: String
+  - cadastroAtivo: boolean
+  + {static} LIMITE_EMPRESTIMOS_ATIVOS: int = 3
+  + podeEmprestar(emprestimosAtivos: int): boolean
+  + {abstract} calcularValorDiarioMulta(): double
+  + getPerfilAcesso(): String
+}
+
+class Aluno {
+  - curso: String
+  + calcularValorDiarioMulta(): double
+}
+
+class Professor {
+  - departamento: String
+  + calcularValorDiarioMulta(): double
+}
+
+class Funcionario {
+  - setor: String
+  + calcularValorDiarioMulta(): double
+}
+
+class Livro {
+  - isbn: String
+  - titulo: String
+  - autor: String
+  - exemplares: List<Exemplar>
+  + adicionarExemplar(exemplar: Exemplar)
+  + possuiExemplarEmprestado(): boolean
+  + possuiExemplarDisponivel(): boolean
+}
+
+class Exemplar {
+  - codigoPatrimonio: String
+  - livro: Livro
+  - estado: EstadoConservacao
+  - status: StatusExemplar
+  + estaDisponivelParaEmprestimo(): boolean
+  + marcarComoEmprestado()
+  + marcarComoDisponivel()
+  + atualizarEstadoConservacao(estado: EstadoConservacao)
+}
+
+enum EstadoConservacao {
+  BOM
+  REGULAR
+  DANIFICADO
+}
+
+enum StatusExemplar {
+  DISPONIVEL
+  EMPRESTADO
+  INDISPONIVEL
+}
+
+class Emprestimo {
+  - id: String
+  - membro: Membro
+  - exemplar: Exemplar
+  - dataRetirada: LocalDate
+  - prazoDevolucao: LocalDate
+  - dataEfetivaDevolucao: LocalDate
+  + estaAtivo(): boolean
+  + registrarDevolucao(dataDevolucao: LocalDate): long
+}
+
+class Reserva {
+  - id: String
+  - livro: Livro
+  - membro: Membro
+  - dataReserva: LocalDate
+  - ativa: boolean
+  + cancelar()
+}
+
+class Multa {
+  - id: String
+  - membro: Membro
+  - emprestimo: Emprestimo
+  - valor: double
+  - paga: boolean
+  + calcularValor(diasAtraso: long, taxaDiaria: double)
+  + registrarPagamento()
+}
+
+Usuario <|-- Bibliotecario
+Usuario <|-- Membro
+Membro <|-- Aluno
+Membro <|-- Professor
+Membro <|-- Funcionario
+
+Livro "1" *-- "0..*" Exemplar
+Exemplar "1" -- "0..*" Emprestimo
+Membro "1" -- "0..*" Emprestimo
+Membro "1" -- "0..*" Reserva
+Livro "1" -- "0..*" Reserva
+Emprestimo "1" -- "0..1" Multa
+Membro "1" -- "0..*" Multa
+
+@enduml

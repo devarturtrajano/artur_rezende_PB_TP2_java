@@ -1,0 +1,26 @@
+@startuml
+actor Bibliotecario
+participant "BibliotecaService" as Service
+participant "Emprestimo" as Emprestimo
+participant "Exemplar" as Exemplar
+participant "Membro" as Membro
+participant "Multa" as Multa
+
+Bibliotecario -> Service: registrarDevolucao(operador, emprestimoId, dataDevolucao)
+activate Service
+Service -> Service: validarPerfilBibliotecario(operador)
+Service -> Emprestimo: registrarDevolucao(dataDevolucao)
+activate Emprestimo
+Emprestimo --> Service: diasAtraso
+deactivate Emprestimo
+Service -> Exemplar: marcarComoDisponivel()
+alt diasAtraso > 0
+    Service -> Membro: calcularValorDiarioMulta()
+    activate Membro
+    Membro --> Service: taxaDiaria
+    deactivate Membro
+    Service -> Multa**: new Multa(id, membro, emprestimo, valor)
+end
+Service --> Bibliotecario: Devolucao registrada
+deactivate Service
+@enduml

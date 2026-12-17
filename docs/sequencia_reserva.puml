@@ -1,0 +1,17 @@
+@startuml
+actor Membro
+participant "BibliotecaService" as Service
+participant "Livro" as Livro
+participant "Reserva" as Reserva
+
+Membro -> Service: solicitarReserva(membro, isbn)
+activate Service
+Service -> Service: validarCadastroAtivo(membro)
+Service -> Livro: possuiExemplarEmprestado()
+activate Livro
+Livro --> Service: true
+deactivate Livro
+Service -> Reserva**: new Reserva(id, livro, membro, data)
+Service --> Membro: Reserva realizada
+deactivate Service
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+actor Bibliotecario
+participant "BibliotecaService" as Service
+participant "Membro" as Membro
+participant "Exemplar" as Exemplar
+participant "Emprestimo" as Emprestimo
+
+Bibliotecario -> Service: registrarEmprestimo(operador, matricula, codigoPatrimonio)
+activate Service
+Service -> Service: validarPerfilBibliotecario(operador)
+Service -> Membro: podeEmprestar(emprestimosAtivos)
+activate Membro
+Membro --> Service: true
+deactivate Membro
+Service -> Exemplar: estaDisponivelParaEmprestimo()
+activate Exemplar
+Exemplar --> Service: true
+deactivate Exemplar
+Service -> Exemplar: marcarComoEmprestado()
+Service -> Emprestimo**: new Emprestimo(id, membro, exemplar, data)
+Service --> Bibliotecario: Emprestimo realizado
+deactivate Service
+@enduml

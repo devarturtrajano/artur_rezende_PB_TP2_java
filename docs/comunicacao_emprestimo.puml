@@ -1,0 +1,11 @@
+@startuml
+object "<u>:Bibliotecario</u>" as B
+object "<u>:BibliotecaService</u>" as S
+object "<u>:Membro</u>" as M
+object "<u>:Exemplar</u>" as E
+
+B - S : 1: registrarEmprestimo() >
+S - M : 2: podeEmprestar() >
+S - E : 3: estaDisponivelParaEmprestimo() >
+S - E : 4: marcarComoEmprestado() >
+@enduml

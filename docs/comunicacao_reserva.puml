@@ -1,0 +1,8 @@
+@startuml
+object "<u>:Membro</u>" as M
+object "<u>:BibliotecaService</u>" as S
+object "<u>:Livro</u>" as L
+
+M - S : 1: solicitarReserva() >
+S - L : 2: possuiExemplarEmprestado() >
+@enduml
